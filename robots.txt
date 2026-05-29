@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Allow: /uploads/
+Disallow: /admin/
+Disallow: /data/
+Disallow: /landing.php
+Disallow: /sitemap.php
+Disallow: /counter.php
+Disallow: /order.php
+
+Sitemap: https://d3x-3d.ru/sitemap.xml
+Host: https://d3x-3d.ru

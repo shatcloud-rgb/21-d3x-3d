@@ -1,0 +1,37 @@
+# Защита админки
+
+# Запрет листинга
+Options -Indexes
+
+# Никакого кэширования для PHP
+<IfModule mod_headers.c>
+    <FilesMatch "\.php$">
+        Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+        Header set Pragma "no-cache"
+    </FilesMatch>
+</IfModule>
+
+# Запрет доступа к config.php напрямую (только через include)
+<Files "config.php">
+    Require all denied
+</Files>
+
+# Лимиты загрузки (видео до 50 МБ)
+<IfModule mod_php.c>
+    php_value upload_max_filesize 60M
+    php_value post_max_size 65M
+    php_value memory_limit 128M
+    php_value max_execution_time 120
+</IfModule>
+<IfModule mod_php7.c>
+    php_value upload_max_filesize 60M
+    php_value post_max_size 65M
+    php_value memory_limit 128M
+    php_value max_execution_time 120
+</IfModule>
+<IfModule mod_php8.c>
+    php_value upload_max_filesize 60M
+    php_value post_max_size 65M
+    php_value memory_limit 128M
+    php_value max_execution_time 120
+</IfModule>

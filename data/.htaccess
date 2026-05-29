@@ -1,0 +1,11 @@
+# Запрет листинга директории, но JSON-файл доступен для чтения сайтом
+Options -Indexes
+
+# Скрываем visitors.json от прямого доступа (приватная стата)
+<Files "visitors.json">
+    Require all denied
+</Files>
+# Скрываем счётчик заказов
+<Files "orders.json">
+    Require all denied
+</Files>

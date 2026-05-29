@@ -1,0 +1,60 @@
+# D3X 3D — базовые настройки
+
+# Запрет листинга директорий
+Options -Indexes
+
+# Стартовая страница
+DirectoryIndex index.html index.php
+
+# Сжатие текстовых ресурсов
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml application/xml
+</IfModule>
+
+# Кэширование статики
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType application/json "access plus 0 seconds"
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType application/xml "access plus 1 hour"
+</IfModule>
+
+# Запрет доступа к исходникам и служебным файлам
+<FilesMatch "\.(md|json|log|bak|sql|git)$">
+    Require all denied
+</FilesMatch>
+
+# Но products.json, categories.json и reviews.json должны быть доступны сайту
+<Files "products.json">
+    Require all granted
+</Files>
+<Files "categories.json">
+    Require all granted
+</Files>
+<Files "reviews.json">
+    Require all granted
+</Files>
+<Files "site.json">
+    Require all granted
+</Files>
+
+# === SEO landing-страницы ===
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # /sitemap.xml → sitemap.php (динамический)
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+    # /c/{slug} — категория или подкатегория
+    RewriteRule ^c/([a-z0-9_-]+)/?$ landing.php?cat=$1 [L,QSA]
+    RewriteRule ^c/([a-z0-9_-]+)/([a-z0-9_-]+)/?$ landing.php?cat=$1&sub=$2 [L,QSA]
+
+    # /p/{id} — карточка товара
+    RewriteRule ^p/([a-z0-9_-]+)/?$ landing.php?product=$1 [L,QSA]
+</IfModule>
