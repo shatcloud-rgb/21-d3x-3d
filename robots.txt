@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Allow: /uploads/
 Disallow: /admin/
 Disallow: /data/
 Disallow: /landing.php
